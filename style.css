@@ -1,0 +1,86 @@
+:root{
+  --bg:#eef3f1;
+  --card:#ffffff;
+  --text:#1d2b27;
+  --muted:#66786f;
+  --accent:#1f7a5c;
+  --danger:#c0392b;
+  --line:#d9e3de;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12201b;
+    --card:#1b2d26;
+    --text:#e8f1ed;
+    --muted:#93a89e;
+    --accent:#3fb68b;
+    --danger:#e8705f;
+    --line:#2c423a;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Trebuchet MS","Segoe UI",sans-serif;
+  display:flex;
+  justify-content:center;
+  padding:24px 16px;
+}
+main{
+  width:100%;
+  max-width:480px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:22px;
+  align-self:flex-start;
+}
+h1{margin:0 0 16px;font-size:1.6rem}
+form{display:flex;gap:8px;align-items:flex-end}
+label{flex:1;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.9rem}
+input{
+  width:100%;
+  padding:11px 12px;
+  font-size:1rem;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--bg);
+  color:var(--text);
+}
+button{
+  font-size:1rem;
+  border:0;
+  border-radius:8px;
+  cursor:pointer;
+  padding:11px 16px;
+}
+form button{background:var(--accent);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ul{list-style:none;margin:18px 0 0;padding:0}
+li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 4px;
+  border-bottom:1px solid var(--line);
+  word-break:break-word;
+}
+li button{
+  background:transparent;
+  color:var(--danger);
+  border:1px solid var(--danger);
+  padding:6px 10px;
+}
+#message{margin:14px 0 0;color:var(--muted);font-size:.9rem;min-height:1.2em}
+
+/* ---- Extra: completed tasks, counter, clear all ---- */
+li input[type="checkbox"]{width:18px;height:18px;padding:0;flex:none;accent-color:var(--accent)}
+li span{flex:1}
+li.done span{text-decoration:line-through;color:var(--muted)}
+#counter{margin:14px 0 0;color:var(--muted);font-size:.9rem}
+#clearAll{margin-top:10px;background:transparent;color:var(--muted);border:1px solid var(--line);padding:8px 12px;font-size:.9rem}
+#clearAll[hidden]{display:none}
